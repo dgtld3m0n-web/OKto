@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg:          #faf7f2;
+    --bg-soft:     #f3ede4;
+    --surface:     #ffffff;
+    --border:      #e8e0d4;
+    --ink:         #2b241c;
+    --ink-soft:    #6b5f52;
+    --ink-muted:   #9a8f82;
+    --accent:      #8a5a2b;
+    --accent-dark: #6d4720;
+    --accent-soft: #f5e9db;
+    --gold:        #c9a961;
+    --success:     #3d8b5f;
+    --success-bg:  #e6f5ec;
+    --danger:      #b94a3d;
+    --danger-bg:   #fbeaea;
+    --radius:      16px;
+    --radius-sm:   10px;
+    --shadow-sm:   0 1px 3px rgba(43, 36, 28, .06), 0 1px 2px rgba(43, 36, 28, .04);
+    --shadow-md:   0 4px 20px rgba(43, 36, 28, .08);
+    --trans:       all .2s cubic-bezier(.4, 0, .2, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+}
+
+/* ================= HEADER ================= */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: rgba(250, 247, 242, .88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.logo::before { content: '✝'; font-size: 20px; color: var(--gold); font-weight: 400; }
+
+.desktop-nav { display: flex; align-items: center; gap: 4px; }
+.desktop-nav a {
+    padding: 8px 14px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: var(--trans);
+}
+.desktop-nav a:hover { color: var(--accent); background: var(--accent-soft); }
+
+.account-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    color: var(--ink-soft);
+    border-radius: var(--radius-sm);
+    transition: var(--trans);
+}
+.account-btn svg { width: 22px; height: 22px; }
+.account-btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* ================= BOTTOM NAV (DESKTOP DEFAULT) ================= */
+.bottom-nav {
+    display: none; /* Скрыто на компьютере по умолчанию */
+}
+
+/* ================= LAYOUT ================= */
+.container { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; margin: 0 0 24px; }
+h3 { font-size: 12px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; margin: 28px 0 14px; }
+p { margin: 0 0 12px; }
+a { color: var(--accent); }
+
+/* ================= MOBILE ================= */
+@media (max-width: 640px) {
+    .topbar { padding: 12px 16px; }
+    .desktop-nav { display: none; } /* Прячем верхнее меню */
+    .container { padding: 24px 16px 60px; }
+    
+    body { 
+        padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); 
+    }
+
+    .bottom-nav {
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 100;
+        display: flex;
+        background: rgba(255, 255, 255, .96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-item {
+        flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 8px 4px; text-decoration: none; color: var(--ink-muted);
+        font-size: 11px; font-weight: 500; border-radius: var(--radius-sm);
+    }
+    .bottom-nav-item.active { color: var(--accent); }
+    .bottom-nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+    .bottom-nav-icon svg { width: 22px; height: 22px; }
+    .bottom-nav-item.active .bottom-nav-icon { transform: translateY(-1px); }
+}
+
+/* ================= FORMS & MISC ================= */
+form label { display: block; margin-bottom: 16px; font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+input, select, textarea { width: 100%; padding: 12px 14px; margin-top: 6px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font: inherit; }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+button, .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border: none; border-radius: var(--radius-sm); background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+button:hover { background: var(--accent-dark); }
+.flash { padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 14px; font-weight: 500; }
+.flash-success { background: var(--success-bg); color: var(--success); border-left: 3px solid var(--success); }
+.flash-error { background: var(--danger-bg); color: var(--danger); border-left: 3px solid var(--danger); }
+
+/* Остальные стили (для ленты и сообщений) */
+.feed { display: flex; flex-direction: column; gap: 28px; }
+.feed-card { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); }
+.feed-photo { height: 480px; background: var(--bg-soft) center/cover no-repeat; }
+.feed-info { padding: 24px; }
+.feed-info h2 { margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; }
+.actions { display: flex; gap: 10px; margin-top: 20px; }
+.actions button { flex: 1; }
+
+/* =========================================================
+   СТРАНИЦА РЕГИСТРАЦИИ
+   ========================================================= */
+
+.page-register main.container {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.register-split {
+    display: flex;
+    min-height: calc(100vh - 70px);
+    background: var(--bg);
+}
+
+.register-images {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 4px;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.register-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.register-images img:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+.register-images img:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+.register-images img:nth-child(3) { grid-column: span 1; grid-row: span 2; }
+.register-images img:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+.register-images img:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+.register-images img:nth-child(6) { grid-column: span 1; grid-row: span 1; }
+.register-images img:nth-child(7) { grid-column: span 2; grid-row: span 1; }
+
+
+.register-form-wrapper {
+    width: 50%;
+    max-width: 520px;
+    padding: 40px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.03);
+    z-index: 10;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+/* МОБИЛЬНАЯ ВЕРСИЯ (вход и регистрация) */
+@media (max-width: 900px) {
+    body.page-auth {
+        background: #1a1816 !important; /* Темный фон, чтобы не было бежевого */
+    }
+    body.page-auth main.container {
+        background: transparent;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .register-split {
+        flex-direction: column;
+        position: relative;
+        min-height: calc(100vh - 60px);
+        background: transparent !important; /* Убираем бежевую заливку */
+    }
+
+    .register-images {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 0;
+        padding: 0;
+        gap: 2px;
+        opacity: 0.4; 
+    }
+    
+    .register-images img { 
+        border-radius: 0; 
+    }
+
+    .register-form-wrapper {
+        position: relative;
+        z-index: 1;
+        width: 90%;
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+    }
+}
